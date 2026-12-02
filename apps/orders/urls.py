@@ -7,5 +7,10 @@ urlpatterns = [
         '<str:series>/<int:number>',
         views.order_detail,
         name='order_detail'
-    )
+    ),
+    # path(
+    #     'pending_orders',
+    #     views.pending_orders,
+    #     name='pending_orders'
+    # )
 ]

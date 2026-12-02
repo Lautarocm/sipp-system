@@ -1,17 +1,12 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
-from .services import get_orders, get_order, get_clients
+from .services import get_orders, get_order, get_pending_orders
 
 # Create your views here.
 
 @login_required
-def dashboard(request):
-    return render(request, 'orders/index.html')
-
-@login_required
 def orders_list(request):
 
-    clients = get_clients()['clients']
     result = get_orders(request)
 
     return render(
@@ -22,7 +17,7 @@ def orders_list(request):
             "search_client_id": int(result['search_client_id']) if (result['search_client_id']) else '',
             "search_status": result['search_status'],
             "orders": result['orders'],
-            "clients": {c['id']: c for c in clients},
+            "clients": result['clients'],
             "error": result['error']
         }
     )
@@ -38,5 +33,19 @@ def order_detail(request, series: str, number: int):
         {
             "order": result['order'],
             "error": result['error']
+        }
+    )
+
+@login_required
+def pending_orders(request):
+
+    result = get_pending_orders()
+
+    return render(
+        request,
+        "orders/pending_orders.html",
+        {
+            "pending_orders": result['pending_orders'],
+            "error": result['error'],
         }
     )

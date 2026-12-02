@@ -16,7 +16,7 @@ class FactusolAPI:
         url = f"{self.base_url}{endpoint}"
 
         try:
-            response = requests.get(url, timeout=15)
+            response = requests.get(url, timeout=20)
 
             response.raise_for_status()
 
@@ -32,11 +32,32 @@ class FactusolAPI:
     def get_client(self, id):
         return self._get(f"/api/clients/{id}")
 
-    def get_products(self):
-        return self._get("/api/products")
+    def get_products(
+            self,
+            id: str | None = None,
+            desc: str | None = None,
+            family_id: int | None = None,
+            out_of_stock: bool | None = None
+    ):
 
-    def get_product(self, id):
-        return self._get(f"/api/products/{id}")
+        params = []
+        
+        if id:
+            params.append(f"id={id.strip()}")
+        
+        if desc:
+            params.append(f"desc={desc.strip()}")
+
+        if family_id:
+            params.append(f"family_id={family_id}")
+
+        if out_of_stock:
+            params.append(f"out_of_stock={"true" if out_of_stock else "false"}")
+
+        return self._get(f"/api/products{'?'+"&".join(params) if params else ''}")
+
+    def get_product(self, ean):
+        return self._get(f"/api/products/{ean}")
 
     def get_families(self):
         return self._get("/api/families")
@@ -48,20 +69,26 @@ class FactusolAPI:
             self,
             ref: str | None = None,
             client_id: int | None = None,
-            status: str | None = None
+            status: list[str] | None = None
     ):
         params = []
 
-        params.append(f"ref={ref.strip()}") if ref else None
-        params.append(f"client_id={client_id}") if client_id else None
-        params.append(f"status={','.join([s.strip() for s in status.split(",")])}") if status else None
+        if ref:
+            params.append(f"ref={ref.strip()}")
+
+        if client_id:
+            params.append(f"client_id={client_id}")
+
+        for s in status:
+            params.append(f"status={s}")
+
 
         return self._get(f"/api/orders{'?'+"&".join(params) if params else ''}")
 
     def get_order(self, series, number):
         return self._get(f"/api/orders/{series}/{number}")
 
-    def get_pending_products(self):
+    def get_pending_orders(self):
         return self._get("/api/orders/pending")
 
     def get_delivery_notes(self):
@@ -69,3 +96,5 @@ class FactusolAPI:
 
     def get_delivery_note(self, series, number):
         return self._get(f"/api/delivery_notes/{series}/{number}")
+
+    

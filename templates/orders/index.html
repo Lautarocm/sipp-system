@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Pedidos{% endblock %}
@@ -17,131 +16,155 @@
         </div>
 
         <span class="badge bg-primary">
-            {{ orders|length }} orders
+            {{ orders|length }} ordenes
         </span>
 
     </div>
 
     {% if error %}
 
-        <div class="alert alert-danger">
-            {{ error }}
-        </div>
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
 
     {% else %}
 
-        <!-- SEARCH -->
+    <!-- SEARCH -->
 
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-body">
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
 
-                <form method="get" action="{% url 'orders_list' %}" class="g-2 d-flex justify-content-between">
+            <form method="get" action="{% url 'orders_list' %}"
+                class="d-flex justify-content-between align-items-center">
 
-                    <div class="row d-flex g-2">
-                        <div class="col-md-3">
-                            <input
-                                type="text"
-                                name="ref"
-                                class="form-control"
-                                placeholder="Referencia..."
-                                value="{{ search_ref }}"
-                            >
+                <div class="d-flex gap-5 align-items-center">
+                    <fieldset class="border rounded p-3">
+                        <legend class="float-none w-auto px-2 fs-6 fw-bold">
+                            Estados
+                        </legend>
+                        <div class="row d-flex flex-column">
+                            <div>
+                                <div class="form-check">
+                                    <input type="checkbox" name="status" value="PENDING" id="status_pending"
+                                        class="form-check-input">
+                                    <label class="form-check-label" for="status_pending">
+                                        Pendientes
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="form-check">
+                                    <input type="checkbox" name="status" value="PARTIAL" id="status_partial"
+                                        class="form-check-input">
+                                    <label class="form-check-label" for="status_partial">
+                                        Pendientes parciales
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="form-check">
+                                    <input type="checkbox" name="status" value="CANCELLED" id="status_cancelled"
+                                        class="form-check-input">
+                                    <label class="form-check-label" for="status_cancelled">
+                                        Canceladas
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="form-check">
+                                    <input type="checkbox" name="status" value="DELIVERED" id="status_delivered"
+                                        class="form-check-input">
+                                    <label class="form-check-label" for="status_delivered">
+                                        Enviadas
+                                    </label>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-md-3">
+                    </fieldset>
+                    <div class="d-flex flex-column gap-2">
+                        <div>
+                            <label for="ref">Referencia</label>
+                            <input id="ref" type="text" name="ref" class="form-control" placeholder="Referencia..."
+                                value="{{ search_ref }}">
+                        </div>
+                        <div>
+                            <label for="client_id">Cliente</label>
                             <select name="client_id" id="client_id" class="form-control">
-                                
-                                {% if not search_client_id%}
-                                    <option value="" selected disabled>Cliente</option>
-                                {% endif %}
-                                
+                                <option value="" selected>Todos</option>
                                 {% for client_id, client in clients.items %}
-                                
-                                    <option
-                                        value="{{ client_id }}"
-                                        {% if client_id == search_client_id %}selected{% endif %}
-                                    >{{ client.name }}</option>
+                                <option value="{{ client_id }}" {% if client_id == search_client_id %}selected{% endif %}>{{ client.name }}</option>
                                 {% endfor %}
                             </select>
                         </div>
-                        <div class="col-md-3">
-                            <input
-                                type="text"
-                                name="status"
-                                class="form-control"
-                                placeholder="Estado..."
-                                value="{{ search_status }}"
-                            >
-                        </div>
                     </div>
-
-                    <div class="col-auto">
-                        <button class="btn btn-primary">
-                            Buscar
-                        </button>
-
-                        <a href="{% url 'orders_list' %}"
-                           class="btn btn-outline-secondary">
-                            Limpiar
-                        </a>
-                    </div>
-
-                </form>
-
-            </div>
-        </div>
-
-        <!-- TABLE -->
-
-        <div class="card border-0 shadow-sm">
-
-            <div class="card-body">
-
-                <div class="table-responsive">
-
-                    <table class="table table-hover align-middle">
-
-                        <thead>
-                            <tr>
-                                <th>Número</th>
-                                <th>Referencia</th>
-                                <th>Fecha</th>
-                                <th>Cliente</th>
-                                <th>Estado</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {% for order in orders %}
-
-                                <tr onclick="window.location=`{% url 'order_detail' order.series order.number %}`">
-                                    <td>{{ order.series }}-{{ order.number|stringformat:"06d" }}</td>
-                                    <td>{{ order.ref|default:"-" }}</td>
-                                    <td>{{ order.date|date:"d/m/Y"|default:"-" }}</td>
-                                    <td>{{ order.client.name|default:"-" }}</td>
-                                    <td>{{ order.status|default:"-" }}</td>
-                                </tr>
-
-                            {% empty %}
-
-                                <tr>
-                                    <td colspan="3"
-                                        class="text-center text-muted py-4">
-                                        No hay pedidos.
-                                    </td>
-                                </tr>
-
-                            {% endfor %}
-
-                        </tbody>
-
-                    </table>
-
                 </div>
 
+                <div class="col-auto">
+                    <button class="btn btn-primary">
+                        Buscar
+                    </button>
+
+                    <a href="{% url 'orders_list' %}" class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Referencia</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+
+                        <tr onclick="window.location=`{% url 'order_detail' order.series order.number %}`">
+                            <td>{{ order.series }}-{{ order.number|stringformat:"06d" }}</td>
+                            <td>{{ order.ref|default:"-" }}</td>
+                            <td>{{ order.date|date:"d/m/Y"|default:"-" }}</td>
+                            <td>{{ order.client.name|default:"-" }}</td>
+                            <td>{{ order.status|default:"-" }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No hay pedidos.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
             </div>
 
         </div>
+
+    </div>
 
     {% endif %}
 

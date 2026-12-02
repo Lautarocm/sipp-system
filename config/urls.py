@@ -39,5 +39,8 @@ urlpatterns = [
     path('', include('apps.dashboard.urls')),
 
     # ORDERS
-    path('orders/', include('apps.orders.urls'))
+    path('orders/', include('apps.orders.urls')),
+
+    # PRODUCTS
+    path('products/', include('apps.products.urls'))
 ]

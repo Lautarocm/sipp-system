@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Órdenes pendientes{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">Órdenes pendientes</h2>
+            <p class="text-muted mb-0">
+                Órdenes pendientes registrados en Factusol
+            </p>
+        </div>
+
+    </div>
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+
+    {% else %}
+
+
+    <!-- TABLE -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Orden</th>
+                            <th>Fecha</th>
+                            <th>SAP</th>
+                            <th>Descripcion</th>
+                            <th>Familia</th>
+                            <th>Cant. pedida</th>
+                            <th>Cant. pendiente</th>
+                            <th>Precio</th>
+                            <th>Cliente</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in pending_orders %}
+                            {% for l in order.lines %}
+                            
+                            <tr>
+                                <td>{{ order.series }}-{{ order.number|stringformat:"06d" }}</td>
+                                <td>{{ order.date|date:"d/m/Y"|default:"-" }}</td>
+                                <td>{{ l.product.id }}</td>
+                                <td>{{ l.product.description|default:"-" }}</td>
+                                <td>{{ l.product.family.description|default:"-" }}</td>
+                                <td>{{ l.ordered_qty }}</td>
+                                <td>{{ l.pending_qty }}</td>
+                                <td>{{ l.unit_price }}</td>
+                                <td>{{ order.client.name|default:"-" }}</td>
+                            </tr>
+                            
+                            {% endfor %}
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No hay órdenes pendientes.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

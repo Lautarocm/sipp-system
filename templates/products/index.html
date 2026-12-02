@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">Productos</h2>
+            <p class="text-muted mb-0">
+                Productos registrados en Factusol
+            </p>
+        </div>
+
+        <span class="badge bg-primary">
+            {{ products|length }} productos
+        </span>
+
+    </div>
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+
+    {% else %}
+
+    <!-- SEARCH -->
+
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+
+            <form method="get" action="{% url 'products_list' %}"
+                class="d-flex justify-content-between align-items-center">
+
+                <div class="d-flex g-2 row">
+                    <div class="col-md-3 d-flex">
+                        <label for="id">SAP</label>
+                        <input id="id" type="text" name="id" class="form-control" placeholder="SAP..."
+                            value="{{ search_id }}">
+                    </div>
+                    <div class="col-md-3 d-flex">
+                        <label for="desc">Descripción</label>
+                        <input id="desc" type="text" name="desc" class="form-control" placeholder="Descripción..."
+                            value="{{ search_desc }}">
+                    </div>
+                    <div class="col-md-3 d-flex">
+                        <label for="family_id">Familia</label>
+                        <select name="family_id" id="family_id" class="form-control">
+                            <option value="" selected>Todas</option>
+                            {% for family_id, family in families.items %}
+                            <option value="{{ family_id }}" {% if family_id == search_family_id %}selected{% endif %}>{{ family.description }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-center gap-2">
+                        <label for="out_of_stock">Sin stock</label>
+                        <input id="out_of_stock" type="checkbox" name="out_of_stock" class="form-check-input" {% if search_out_of_stock %}checked{% endif %}>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn btn-primary">
+                        Buscar
+                    </button>
+
+                    <a href="{% url 'products_list' %}" class="btn btn-outline-secondary">
+                        Limpiar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>SAP</th>
+                            <th>Descripción</th>
+                            <th>Familia</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+                            <td><a href="{% url 'product_detail' product.ean %}">{{ product.id }}</a></td>
+                            <td>{{ product.description|default:"-" }}</td>
+                            <td>{{ product.family.description|default:"-" }}</td>
+                            <td>{{ product.stock }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                                No hay productos.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
