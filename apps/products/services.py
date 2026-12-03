@@ -19,7 +19,7 @@ def get_products(request: HttpRequest):
         products.extend(api.get_products(
             search_id or None,
             search_desc or None,
-            search_family_id or None,
+            None if search_family_id == "" else search_family_id,
             search_out_of_stock or None
         ))
         
@@ -40,7 +40,7 @@ def get_products(request: HttpRequest):
         "search_family_id": search_family_id,
         "search_out_of_stock": search_out_of_stock,
         "products": products,
-        "families": families,
+        "families": sorted(families.values(), key=lambda x:x['description']),
         "error": error
     }
 

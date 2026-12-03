@@ -48,7 +48,7 @@ class FactusolAPI:
         if desc:
             params.append(f"desc={desc.strip()}")
 
-        if family_id:
+        if family_id is not None:
             params.append(f"family_id={family_id}")
 
         if out_of_stock:
@@ -79,7 +79,7 @@ class FactusolAPI:
         if client_id:
             params.append(f"client_id={client_id}")
 
-        for s in status:
+        for s in (status or []):
             params.append(f"status={s}")
 
 

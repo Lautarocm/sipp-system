@@ -37,23 +37,24 @@
             <form method="get" action="{% url 'products_list' %}"
                 class="d-flex justify-content-between align-items-center">
 
-                <div class="d-flex g-2 row">
-                    <div class="col-md-3 d-flex">
+                <div class="d-flex g-4 row">
+                    <div class="col-md-3 d-flex align-items-center gap-2">
                         <label for="id">SAP</label>
-                        <input id="id" type="text" name="id" class="form-control" placeholder="SAP..."
+                        <input id="id" type="text" name="id" class="form-control" placeholder="938105..."
                             value="{{ search_id }}">
                     </div>
-                    <div class="col-md-3 d-flex">
+                    <div class="col-md-3 d-flex align-items-center gap-2">
                         <label for="desc">Descripción</label>
-                        <input id="desc" type="text" name="desc" class="form-control" placeholder="Descripción..."
+                        <input id="desc" type="text" name="desc" class="form-control" placeholder="Sobre transp..."
                             value="{{ search_desc }}">
                     </div>
-                    <div class="col-md-3 d-flex">
+                    <div class="col-md-3 d-flex align-items-center gap-2">
                         <label for="family_id">Familia</label>
                         <select name="family_id" id="family_id" class="form-control">
-                            <option value="" selected>Todas</option>
-                            {% for family_id, family in families.items %}
-                            <option value="{{ family_id }}" {% if family_id == search_family_id %}selected{% endif %}>{{ family.description }}</option>
+                            <option value="" {% if not search_family_id %}selected{% endif %}>Todas</option>
+                            <option value="0" {% if search_family_id == 0 %}selected{% endif %}>Sin familia</option>
+                            {% for family in families %}
+                            <option value="{{ family.id }}" {% if family.id == search_family_id %}selected{% endif %}>{{ family.description }}</option>
                             {% endfor %}
                         </select>
                     </div>
